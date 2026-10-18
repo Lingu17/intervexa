@@ -1,20 +1,40 @@
-<div align="center">
+<p align="center">
+  <img src="docs/assets/readme-hero.svg" alt="Intervexa — Your code has a structure. Changes have consequences. Connect, index, explore, analyze." width="1200" />
+</p>
 
-<img src="public/brand/intervexa-logo-dark.svg" alt="Intervexa" width="260" />
+<p align="center">
+  <strong>A 3D developer workspace for revision-pinned source, dependency exploration, and pull-request interaction analysis.</strong><br />
+  See how two pull requests interact before you merge them, with the evidence behind every finding.
+</p>
 
-# Your code has a structure. Your changes have consequences.
+<p align="center">
+  <a href="https://intervexa-three.vercel.app/"><img src="https://img.shields.io/badge/Live%20demo-Open%20Intervexa-6366f1?style=for-the-badge" alt="Open the live Intervexa application" /></a>
+  <a href="https://intervexa-three.vercel.app/#how-to-use"><img src="https://img.shields.io/badge/Guide-How%20to%20use-0ea5e9?style=for-the-badge" alt="How to use Intervexa" /></a>
+</p>
 
-**A 3D developer workspace for revision-pinned source, dependency exploration, and pull-request interaction analysis.**
+<p align="center">
+  <a href="https://github.com/Lingu17/intervexa/actions/workflows/ci.yml"><img src="https://github.com/Lingu17/intervexa/actions/workflows/ci.yml/badge.svg?branch=main" alt="Intervexa checks" /></a>
+  <img src="https://img.shields.io/badge/Next.js-TypeScript-111827?style=flat-square" alt="Next.js and TypeScript" />
+  <img src="https://img.shields.io/badge/3D-React%20Three%20Fiber-000000?style=flat-square" alt="React Three Fiber" />
+  <img src="https://img.shields.io/badge/FastAPI-Python%203.14-009688?style=flat-square" alt="FastAPI on Python 3.14" />
+  <img src="https://img.shields.io/badge/PostgreSQL-SQLAlchemy-4169E1?style=flat-square" alt="PostgreSQL and SQLAlchemy" />
+  <img src="https://img.shields.io/badge/GitHub-App-24292f?style=flat-square" alt="GitHub App integration" />
+</p>
 
-[Live application](https://intervexa-three.vercel.app/) · [How to use](https://intervexa-three.vercel.app/#how-to-use) · [Architecture](docs/architecture.md) · [Test evidence](docs/github-integration-report.md)
+<p align="center">
+  <a href="#the-problem-worth-solving">Product</a> ·
+  <a href="#engineering-decisions">Engineering</a> ·
+  <a href="#architecture-and-design-choices">Architecture</a> ·
+  <a href="#engineering-evidence">Verification</a> ·
+  <a href="#run-and-explore">Run locally</a> ·
+  <a href="#creator">Creator</a>
+</p>
 
-**Next.js · TypeScript · React Three Fiber · FastAPI · PostgreSQL · GitHub Apps**
-
-</div>
+---
 
 ![Intervexa live homepage with interactive 3D architecture](docs/images/premium-home.jpg)
 
-*Real application screenshot. The public architecture scene is a labeled conceptual example; connected repository views use indexed source. Interactive orbit, pan, zoom, fit-to-view, search, type filters, relationship traversal, 2D fallback and fullscreen are available in the live app.*
+*Real application screenshot. The public architecture scene is a labeled conceptual example; connected repository views use indexed source. Orbit, pan, zoom, fit-to-view, search, type filters, relationship traversal, 2D fallback and fullscreen are available in the live app.*
 
 ## The problem worth solving
 
@@ -90,6 +110,18 @@ The redesign release passed [GitHub CI run #15](https://github.com/Lingu17/inter
 
 The 100 scenarios exposed 11 initial failures that were fixed: signature distinctions, file/scope matching, nested return isolation and malformed runner evidence. Counts establish behavior on defined examples; they do not imply 100% general AI accuracy. See the [acceptance report](docs/acceptance-report.md) and [real GitHub report](docs/github-integration-report.md).
 
+## Engineering decisions
+
+| Engineering problem | Implementation | Inspect the code |
+| :--- | :--- | :--- |
+| A module map is only useful if it matches the commit you are reviewing | Files are fetched at an exact SHA, parsed into typed Python AST entities and imports, and rendered as a graph. | [`graph()`](backend/app/intelligence.py#L171), [GitHub client](backend/app/github.py) |
+| Two PRs can break a shared contract without touching the same lines | Function signatures and dictionary return keys are compared across PR revisions; shared files and changed identifiers raise a bounded pair score. | [`compare_contracts`](backend/app/analyzer.py#L148), [analyzer](backend/app/analyzer.py) |
+| Background analysis must survive retries and moving branches | A persistent database queue with leases, three bounded attempts, a 10-minute timeout, cancellation and stale-revision checks. | [Worker](backend/app/worker.py), [models](backend/app/models.py) |
+| Repository code must never run on the API host | Verification goes to a separate Linux runner that needs a reviewed test and reports execution evidence back. | [Runner client](backend/app/runner_client.py), [runner service](runner/service.py) |
+| Account security for a multi-provider app | Argon2 passwords, hashed opaque sessions, CSRF and exact-origin checks, tenant authorization and explicit identity linking. | [Security](backend/app/security.py), [social sign-in](backend/app/social.py) |
+| AI help without storing anyone's key | Bring-your-own keys live only in request memory; source excerpts are sent only after explicit consent, and citations are checked. | [Providers](backend/app/providers.py) |
+| "100% passed" can hide what was tested | 100 named acceptance scenarios and repeated controlled Git-state runs document exactly which behaviors are covered. | [Acceptance scenarios](backend/tests/test_hundred_scenarios.py), [browser tests](e2e) |
+
 ## Architecture and design choices
 
 ```mermaid
@@ -122,7 +154,7 @@ For local development, use **Node 24, Python 3.14 and Git**. The full commands, 
 
 Python static contracts and module-path imports are supported. Dynamic calls, fully resolved cross-language dependency graphs, higher-order PR interactions, SQL migration semantics, email verification/password recovery and multi-owner workspaces remain unfinished. Production AI and isolated execution require separately configured services. There is no uptime, compliance or universal accuracy claim.
 
-This repository is private. Recruiters need repository access to inspect the source; the live homepage remains shareable.
+The source is public in this repository, and the live homepage is shareable.
 
 <details>
 <summary><strong>Developer handbook — local setup, integrations, validation and security</strong></summary>
@@ -214,3 +246,34 @@ This is **not a completed production SaaS**. Email verification/recovery, invita
 See [engineering status](docs/STATUS.md), [deployment and free-tier assessment](docs/deployment.md), and [brand guide](docs/brand-guidelines.md). Open [the live application](https://intervexa-three.vercel.app/login) and sign in with Google or GitHub. Both access the owner workspace after explicit linking. The backend and Supabase migrations are live; repository indexing and architecture work. Free services can cold start. Contact notifications are configured and one production message was confirmed delivered by Resend. Password recovery/email verification, live AI and isolated execution still require further implementation or infrastructure.
 
 </details>
+
+## Project map
+
+```text
+intervexa/
+├── app/                      Next.js routes: public site, auth, workspace (/app)
+├── components/               3D scene, graph explorer, repository switcher, settings
+├── lib/                      Client utilities and API access
+├── backend/
+│   ├── app/intelligence.py   Pinned-source indexing, AST entities, module graph
+│   ├── app/analyzer.py       PR contract comparison and pair scoring
+│   ├── app/worker.py         Persistent queue worker with leases and retries
+│   ├── app/github.py         GitHub App integration
+│   ├── app/security.py       Passwords, sessions, CSRF and origin checks
+│   ├── migrations/           Alembic migrations
+│   └── tests/                API, security, analysis and 100-scenario suites
+├── runner/                   Separate isolated test runner
+├── e2e/                      Playwright browser workflows
+├── docs/                     Architecture, status, integration and acceptance reports
+└── .github/workflows/ci.yml  Build, API/security/migration and browser checks
+```
+
+## Creator
+
+**Lingraj Malipatil** · [GitHub @Lingu17](https://github.com/Lingu17) · [LinkedIn](https://www.linkedin.com/in/lingraj-malipatil-a2735a241/)
+
+This project demonstrates full-stack product work across 3D interfaces, static program analysis, GitHub App integration, background job reliability and account security. For a technical discussion, start with [`intelligence.py`](backend/app/intelligence.py), [`analyzer.py`](backend/app/analyzer.py) and the [real GitHub integration report](docs/github-integration-report.md).
+
+---
+
+<p align="center"><strong>Intervexa</strong><br />Every interaction. Verified.</p>
