@@ -20,10 +20,10 @@ import {
   positions,
 } from "@/lib/architecture";
 const palette: Record<string, string> = {
-  change: "#ad8cff",
-  shared: "#ceb6ff",
-  risk: "#ffb96b",
-  verified: "#77edc9",
+  change: "#4013ae",
+  shared: "#4613ae",
+  risk: "#bc6d15",
+  verified: "#2aae85",
 };
 function CameraRig({
   target,
@@ -115,7 +115,7 @@ function Module({
   onSelect: () => void;
   onHover: (hover: boolean) => void;
 }) {
-  const color = palette[node.status || ""] || (active ? "#b8a3ff" : related ? "#67d9e8" : "#485671");
+  const color = palette[node.status || ""] || (active ? "#3713ae" : related ? "#30acbc" : "#8e9cb7");
   return (
     <group
       onClick={(event) => {
@@ -132,7 +132,7 @@ function Module({
       <mesh position={[0, -0.28, 0]}>
         <boxGeometry args={[0.9, 0.09, 0.85]} />
         <meshStandardMaterial
-          color="#161f38"
+          color="#c7d0e9"
           metalness={0.65}
           roughness={0.35}
         />
@@ -161,7 +161,7 @@ function Module({
           <mesh position={[0, 0.3, 0]} rotation={[0.25, 0.5, 0.1]}>
             <icosahedronGeometry args={[0.64, 0]} />
             <meshBasicMaterial
-              color="#dacfff"
+              color="#3713ae"
               wireframe
               transparent
               opacity={0.35}
@@ -169,7 +169,7 @@ function Module({
           </mesh>
           <mesh rotation={[Math.PI / 2, 0, 0]} position={[0, -0.05, 0]}>
             <torusGeometry args={[0.85, 0.012, 6, 64]} />
-            <meshBasicMaterial color="#af93ff" />
+            <meshBasicMaterial color="#3c13ae" />
           </mesh>
         </>
       ) : node.kind === "database" ? (
@@ -200,7 +200,7 @@ function Module({
             >
               <boxGeometry args={[0.58, 0.085, 0.48]} />
               <meshStandardMaterial
-                color={index === 2 ? color : "#354767"}
+                color={index === 2 ? color : "#98aaca"}
                 metalness={0.45}
                 roughness={0.32}
               />
@@ -209,7 +209,7 @@ function Module({
           {[0, 1, 2].map((index) => (
             <mesh key={index} position={[-0.035, 0.267, -0.12 + index * 0.1]}>
               <boxGeometry args={[index === 2 ? 0.22 : 0.36, 0.012, 0.018]} />
-              <meshBasicMaterial color="#e5eafa" transparent opacity={0.65} />
+              <meshBasicMaterial color="#070f26" transparent opacity={0.65} />
             </mesh>
           ))}
         </>
@@ -217,7 +217,7 @@ function Module({
       {active && (
         <mesh rotation={[Math.PI / 2, 0, 0]} position={[0, -0.19, 0]}>
           <ringGeometry args={[0.65, 0.68, 48]} />
-          <meshBasicMaterial color="#ac8dff" side={THREE.DoubleSide} />
+          <meshBasicMaterial color="#3e13ae" side={THREE.DoubleSide} />
         </mesh>
       )}
     </group>
@@ -285,10 +285,10 @@ export default function Scene({
         <directionalLight
           position={[3, 7, 5]}
           intensity={3.5}
-          color="#ddd5ff"
+          color="#3113ae"
         />
-        <pointLight position={[-4, 2, 2]} intensity={25} color="#6b72ff" />
-        <pointLight position={[3, 2, -4]} intensity={18} color="#77ddca" />
+        <pointLight position={[-4, 2, 2]} intensity={25} color="#151dbc" />
+        <pointLight position={[3, 2, -4]} intensity={18} color="#3cab96" />
         <CameraRig
           target={points[selected] || [0, 0, 0]}
           angle={angle}
@@ -296,13 +296,13 @@ export default function Scene({
           pan={pan}
         />
         <gridHelper
-          args={[12, 24, "#3b4168", "#1b2540"]}
+          args={[12, 24, "#979dc4", "#bfc9e4"]}
           position={[0, -0.5, 0]}
         />
         <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.51, 0]}>
           <circleGeometry args={[6.5, 64]} />
           <meshStandardMaterial
-            color="#10172a"
+            color="#fcfdfe"
             metalness={0.25}
             roughness={0.65}
             transparent
@@ -317,7 +317,7 @@ export default function Scene({
           >
             <ringGeometry args={[radius, radius + 0.009, 80]} />
             <meshBasicMaterial
-              color="#596083"
+              color="#7c83a6"
               transparent
               opacity={0.32}
               side={THREE.DoubleSide}
@@ -332,7 +332,7 @@ export default function Scene({
               key={`${edge.source}:${edge.target}:${index}`}
               a={points[a]}
               b={points[b]}
-              color={edge.kind === "import" ? "#67d9e8" : "#a291eb"}
+              color={edge.kind === "import" ? "#30acbc" : "#402b97"}
               active={a === selected || b === selected}
             />
           );

@@ -48,12 +48,12 @@ export function Fallback({
     >
       <path
         d="M70 195L300 65L535 200L305 345Z"
-        fill="#121c2f"
-        stroke="#38435c"
+        fill="#ffffff"
+        stroke="#a3aec7"
         opacity=".8"
       />
       {[0, 1, 2, 3, 4, 5, 6].map((i) => (
-        <g key={i} opacity=".18" stroke="#8290ba">
+        <g key={i} opacity=".18" stroke="#45537d">
           <path
             d={`M${70 + i * 33} ${195 - i * 18}L${305 + i * 33} ${345 - i * 20}`}
           />
@@ -69,7 +69,7 @@ export function Fallback({
           <path
             key={i}
             d={`M${points[a][0]} ${points[a][1] - 18}Q${(points[a][0] + points[b][0]) / 2} ${Math.min(points[a][1], points[b][1]) - 50} ${points[b][0]} ${points[b][1] - 18}`}
-            stroke={a === selected || b === selected ? "#be9ff4" : "#67778e"}
+            stroke={a === selected || b === selected ? "#50239e" : "#718198"}
             strokeWidth="1.2"
             fill="none"
           />
@@ -83,28 +83,28 @@ export function Fallback({
             cy={points[i][1] + 8}
             rx="28"
             ry="13"
-            fill="#080c17"
+            fill="#f1f4fa"
             opacity=".6"
           />
           <path
             d={`M${points[i][0] - 22} ${points[i][1] - 24}L${points[i][0]} ${points[i][1] - 36}L${points[i][0] + 22} ${points[i][1] - 24}L${points[i][0]} ${points[i][1] - 12}Z`}
-            fill={i === selected ? "#bda8ed" : "#7486ab"}
-            stroke="#bca9ed"
+            fill={i === selected ? "#4d2e94" : "#54668b"}
+            stroke="#4b2e94"
             strokeWidth=".6"
           />
           <path
             d={`M${points[i][0] - 22} ${points[i][1] - 24}L${points[i][0]} ${points[i][1] - 12}L${points[i][0]} ${points[i][1] + 12}L${points[i][0] - 22} ${points[i][1]}Z`}
-            fill={i === selected ? "#786498" : "#34425e"}
+            fill={i === selected ? "#7b679b" : "#a1afcb"}
           />
           <path
             d={`M${points[i][0]} ${points[i][1] - 12}L${points[i][0] + 22} ${points[i][1] - 24}L${points[i][0] + 22} ${points[i][1]}L${points[i][0]} ${points[i][1] + 12}Z`}
-            fill={i === selected ? "#594571" : "#263650"}
+            fill={i === selected ? "#a28eba" : "#afbfd9"}
           />
           {[0, 1].map((line) => (
             <path
               key={line}
               d={`M${points[i][0] - 16} ${points[i][1] - 16 + line * 8}l11 6`}
-              stroke="#bdc7e3"
+              stroke="#1c2642"
               strokeWidth="1.5"
               opacity=".55"
             />
@@ -113,7 +113,7 @@ export function Fallback({
             x={points[i][0]}
             y={points[i][1] + 27}
             textAnchor="middle"
-            fill="#c7c5d6"
+            fill="#2b293a"
             fontSize="9"
           >
             {n.label.slice(0, 25)}

@@ -20,7 +20,6 @@ import {
   RefreshCw,
   Settings,
   ShieldCheck,
-  Sun,
   Terminal,
   X,
 } from "lucide-react";
@@ -160,7 +159,6 @@ export function Workspace() {
   const [me, setMe] = useState<Me | undefined>(() => cachedValue<Me>("/me"));
   const [error, setError] = useState("");
   const [open, setOpen] = useState(false);
-  const [light, setLight] = useState(false);
   const [slow, setSlow] = useState(false);
   const connect = useCallback(() => {
     setError("");
@@ -168,7 +166,6 @@ export function Workspace() {
       .then((m) => {
         setCsrf(m.csrf);
         setMe(m);
-        setLight(m.preferences?.theme === "light");
       })
       .catch((e) => {
         if (e instanceof ApiError && e.status === 401) router.replace("/login");
@@ -198,24 +195,14 @@ export function Workspace() {
       setError((e as Error).message);
     }
   }
-  async function toggleTheme() {
-    try {
-      await api("/settings/preferences", "PATCH", {
-        theme: light ? "dark" : "light",
-      });
-      setLight(!light);
-    } catch (e) {
-      setError((e as Error).message);
-    }
-  }
   return (
-    <div className={"app-shell" + (light ? " light" : "")}>
+    <div className="app-shell light">
       <aside
         id="workspace-navigation"
         className={"sidebar" + (open ? " open" : "")}
       >
         <Link href="/" className="sidebar-logo" aria-label="Intervexa home">
-          <Logo compact light={light} />
+          <Logo compact light />
         </Link>
         <div className="workspace-switch">
           <span className="workspace-icon">
@@ -295,13 +282,6 @@ export function Workspace() {
               <span className="status-dot" /> ADVISORY MODE
             </span>
             <CommandMenu />
-            <button
-              aria-label="Toggle light theme"
-              onClick={toggleTheme}
-              disabled={!me}
-            >
-              <Sun size={15} />
-            </button>
             <Link href="/app/settings/security" aria-label="Security settings">
               <ShieldCheck size={16} />
             </Link>
@@ -630,7 +610,7 @@ function Dashboard({ me }: { me: Me }) {
 function AnalysisRow({ run }: { run: Analysis }) {
   return (
     <Link href={"/app/analyses/" + run.id} className="row">
-      <Activity size={16} color="#9b92bd" />
+      <Activity size={16} color="#5b5287" />
       <div className="row-main">
         <strong>{run.repository}</strong>
         <small>
@@ -639,14 +619,14 @@ function AnalysisRow({ run }: { run: Analysis }) {
         </small>
       </div>
       <Badge value={run.state} />
-      <ChevronRight size={14} color="#798297" />
+      <ChevronRight size={14} color="#6b7385" />
     </Link>
   );
 }
 function FindingRow({ finding: f }: { finding: Finding }) {
   return (
     <Link href={"/app/findings/" + f.id} className="row">
-      <Network size={16} color="#a499bf" />
+      <Network size={16} color="#5b5287" />
       <div className="row-main">
         <strong>{f.title}</strong>
         <small>
@@ -655,7 +635,7 @@ function FindingRow({ finding: f }: { finding: Finding }) {
         </small>
       </div>
       <Badge value={f.status} />
-      <ChevronRight size={14} color="#798297" />
+      <ChevronRight size={14} color="#6b7385" />
     </Link>
   );
 }
@@ -790,7 +770,7 @@ function Repositories({ me }: { me: Me }) {
               className="repo-card"
               href={"/app/repositories/" + r.id}
             >
-              <GitBranch size={20} color="#b5a5e0" />
+              <GitBranch size={20} color="#5b47a0" />
               <h3>{r.full_name}</h3>
               <p>
                 {r.pull_requests} open PRs · {r.default_branch} · Advisory

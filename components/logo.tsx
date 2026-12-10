@@ -1,7 +1,7 @@
 import Image from "next/image";
 export function Logo({
   icon = false,
-  light = false,
+  light = true,
   compact = false,
 }: {
   icon?: boolean;
