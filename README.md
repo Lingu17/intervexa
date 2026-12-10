@@ -59,6 +59,7 @@ It is an early-access engineering project: static results are advisory hypothese
 | Secure account workflows | Google/GitHub OAuth, explicit identity linking, Argon2 passwords, opaque hashed sessions, origin/CSRF and tenant checks |
 | Optional BYOK assistance | Ephemeral provider keys, consent-bound source excerpts, citation checks and optional semantic embeddings |
 | Practical workspace | Analysis history, findings, execution evidence, usage, profile, appearance, audit and export |
+| Public PR toolkit | Ten browser-only utilities: diff overlap, review size, secret scan, conflict markers, commit lint, branch names, version bumps, changelogs, PR descriptions and CODEOWNERS |
 
 ## Built for a developer who needs the evidence
 
@@ -159,6 +160,25 @@ The source is public in this repository, and the live homepage is shareable.
 <details>
 <summary><strong>Developer handbook — local setup, integrations, validation and security</strong></summary>
 
+## PR toolkit
+
+[`/toolkit`](https://intervexa-three.vercel.app/toolkit) is a public page of everyday pull-request utilities. They run entirely in the browser: no sign-in, no backend, and nothing pasted is uploaded. Each tool has its own link (for example `/toolkit#secrets`).
+
+| # | Tool | What it does |
+|---|---|---|
+| 1 | **Diff overlap** | Paste two diffs against the same base: shared files and hunks close enough to conflict, rated high / medium / low. |
+| 2 | **Review size** | Files, added and removed lines, an XS–XL size, an estimated review time and the files to start with; flags pull requests over ~400 changed lines. |
+| 3 | **Secret scan** | Finds private keys, cloud and GitHub tokens, hard-coded passwords and committed `.env` files in added lines; values are masked in the report. |
+| 4 | **Conflict markers** | Leftover `<<<<<<<` / `=======` / `>>>>>>>` blocks with line numbers, including incomplete ones. |
+| 5 | **Commit message** | Conventional Commits check plus common rules: header length, imperative mood, no trailing full stop, blank line before the body. |
+| 6 | **Branch name** | `fix/482-crash-when-the-cart-is-empty` from a type, issue number and title, with a copyable `git switch -c` command. |
+| 7 | **Version bump** | Next semantic version from `git log --oneline` (breaking → major, or minor before 1.0; feat → minor; fix → patch). |
+| 8 | **Changelog** | Markdown release notes grouped into breaking changes, features, fixes, performance and docs; chores are left out. |
+| 9 | **PR description** | Summary, linked issue, change list from commits, testing notes and a review checklist, ready to paste. |
+| 10 | **CODEOWNERS** | Owners for each changed file using GitHub's rules (gitignore-style patterns, last match wins) and the reviewers to request. |
+
+The logic is in [`lib/devtools.ts`](lib/devtools.ts) and is covered by `npm test` (Node's built-in test runner), which CI runs before the build.
+
 ## Run locally (Windows PowerShell)
 
 Requires Node 24, Python 3.14, and Git. No paid service is required for application startup.
@@ -221,6 +241,7 @@ Adapters use [OpenAI model listing](https://developers.openai.com/api/reference/
 ```powershell
 npm run typecheck
 npm run lint
+npm test        # PR toolkit unit tests
 npm run build
 npm audit
 Set-Location backend
@@ -253,7 +274,8 @@ See [engineering status](docs/STATUS.md), [deployment and free-tier assessment](
 intervexa/
 ├── app/                      Next.js routes: public site, auth, workspace (/app)
 ├── components/               3D scene, graph explorer, repository switcher, settings
-├── lib/                      Client utilities and API access
+├── lib/                      Client utilities, API access and PR toolkit logic (devtools.ts)
+├── tests/unit/               Unit tests for lib (npm test)
 ├── backend/
 │   ├── app/intelligence.py   Pinned-source indexing, AST entities, module graph
 │   ├── app/analyzer.py       PR contract comparison and pair scoring

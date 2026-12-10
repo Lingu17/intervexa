@@ -15,6 +15,7 @@ export function PublicNav() {
         <Link href="/product">Product</Link>
         <a href="/#how-to-use">How it works</a>
         <Link href="/architecture">Architecture</Link>
+        <Link href="/toolkit">Toolkit</Link>
         <Link href="/pricing">Pricing</Link>
         <Link href="/docs">Docs</Link>
       </nav>

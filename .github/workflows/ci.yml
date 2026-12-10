@@ -13,7 +13,7 @@ jobs:
         with:
           python-version: "3.14"
       - run: npm ci
-      - run: npm run typecheck && npm run lint && npm run build
+      - run: npm run typecheck && npm run lint && npm test && npm run build
       - run: pip install -r backend/requirements.lock.txt
       - run: python -m ruff check app migrations tests
         working-directory: backend
