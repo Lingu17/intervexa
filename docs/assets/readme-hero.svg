@@ -2,48 +2,48 @@
   <title id="title">Intervexa — Your code has a structure. Changes have consequences.</title>
   <desc id="desc">Intervexa indexes a GitHub repository at an exact commit, renders its Python modules as an interactive 3D graph and analyzes pairs of open pull requests for conflicting contract changes.</desc>
   <defs>
-    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#0b1020"/><stop offset="1" stop-color="#141a3a"/></linearGradient>
-    <linearGradient id="accent" x1="0" x2="1"><stop stop-color="#818cf8"/><stop offset="1" stop-color="#38bdf8"/></linearGradient>
-    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#94a3b8" opacity=".12"/></pattern>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f6f7fc"/><stop offset="1" stop-color="#ffffff"/></linearGradient>
+    <linearGradient id="accent" x1="0" x2="1"><stop stop-color="#1c28a7"/><stop offset="1" stop-color="#20a4df"/></linearGradient>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#47566b" opacity=".12"/></pattern>
   </defs>
   <rect width="1200" height="460" rx="24" fill="url(#background)"/>
   <rect width="1200" height="460" rx="24" fill="url(#dots)"/>
-  <path d="M700 0H1100L800 460H400Z" fill="#818cf8" opacity=".04"/>
+  <path d="M700 0H1100L800 460H400Z" fill="#1c28a7" opacity=".04"/>
   <g font-family="Inter,Segoe UI,Arial,sans-serif">
-    <path d="m57 40 16-8 16 8-16 8Zm0 8 16 8 16-8M57 56l16 8 16-8" fill="none" stroke="#818cf8" stroke-width="2.5" stroke-linejoin="round"/>
-    <text x="103" y="56" fill="#f8fafc" font-size="23.0" font-weight="700">Inter<tspan fill="#818cf8">vexa</tspan></text>
-    <text x="56" y="128" fill="#f8fafc" font-size="49.1" font-weight="750" letter-spacing="-2">Your code has a structure.</text>
+    <path d="m57 40 16-8 16 8-16 8Zm0 8 16 8 16-8M57 56l16 8 16-8" fill="none" stroke="#1c28a7" stroke-width="2.5" stroke-linejoin="round"/>
+    <text x="103" y="56" fill="#0e1720" font-size="23.0" font-weight="700">Inter<tspan fill="#1c28a7">vexa</tspan></text>
+    <text x="56" y="128" fill="#0e1720" font-size="49.1" font-weight="750" letter-spacing="-2">Your code has a structure.</text>
     <text x="56" y="190" fill="url(#accent)" font-size="49.1" font-weight="750" letter-spacing="-2">Changes have consequences.</text>
-    <text x="58" y="228" fill="#cbd5e1" font-size="18.0">Revision-pinned source, a 3D module map and pull-request interaction analysis.</text>
-    <rect x="842" y="72" width="302" height="159" rx="14" fill="#0b1020" stroke="#37304f"/>
-    <path d="M842 110h302" stroke="#37304f"/>
-    <circle cx="861" cy="91" r="4" fill="#818cf8"/><circle cx="876" cy="91" r="4" fill="#475569"/><circle cx="891" cy="91" r="4" fill="#475569"/>
-    <text x="916" y="96" fill="#94a3b8" font-size="12">pull requests / interaction</text>
+    <text x="58" y="228" fill="#1e2834" font-size="18.0">Revision-pinned source, a 3D module map and pull-request interaction analysis.</text>
+    <rect x="842" y="72" width="302" height="159" rx="14" fill="#f6f7fc" stroke="#b7b0cf"/>
+    <path d="M842 110h302" stroke="#b7b0cf"/>
+    <circle cx="861" cy="91" r="4" fill="#1c28a7"/><circle cx="876" cy="91" r="4" fill="#96a4b8"/><circle cx="891" cy="91" r="4" fill="#96a4b8"/>
+    <text x="916" y="96" fill="#47566b" font-size="12">pull requests / interaction</text>
     <g font-family="Consolas,Monaco,monospace" font-size="14.0">
-      <text x="862" y="138" fill="#818cf8">PR #1<tspan fill="#94a3b8"> → renames token</tspan></text>
-      <text x="862" y="166" fill="#38bdf8">PR #2<tspan fill="#94a3b8"> → reads token</tspan></text>
-      <text x="862" y="194" fill="#f472b6">combined<tspan fill="#94a3b8"> → KeyError: &#x27;token&#x27;</tspan></text>
+      <text x="862" y="138" fill="#1c28a7">PR #1<tspan fill="#47566b"> → renames token</tspan></text>
+      <text x="862" y="166" fill="#20a4df">PR #2<tspan fill="#47566b"> → reads token</tspan></text>
+      <text x="862" y="194" fill="#b4226e">combined<tspan fill="#47566b"> → KeyError: &#x27;token&#x27;</tspan></text>
     </g>
-    <g fill="#191c30" stroke="#35354e">
+    <g fill="#ffffff" stroke="#b1b1ca">
       <rect x="56" y="282" width="258" height="106" rx="12"/>
       <rect x="332" y="282" width="258" height="106" rx="12"/>
       <rect x="608" y="282" width="258" height="106" rx="12"/>
       <rect x="884" y="282" width="260" height="106" rx="12"/>
     </g>
-    <g fill="#818cf8" font-size="12" font-weight="700" letter-spacing="2">
+    <g fill="#1c28a7" font-size="12" font-weight="700" letter-spacing="2">
       <text x="76" y="309">01 / CONNECT</text>
       <text x="352" y="309">02 / INDEX</text>
       <text x="628" y="309">03 / EXPLORE</text>
       <text x="904" y="309">04 / ANALYZE</text>
     </g>
-    <text x="76" y="341" fill="#f1f5f9" font-size="17.0" font-weight="650">Install the GitHub App</text>
-    <text x="76" y="367" fill="#94a3b8" font-size="13.0">Selected repositories only</text>
-    <text x="352" y="341" fill="#f1f5f9" font-size="17.0" font-weight="650">Pin an exact commit</text>
-    <text x="352" y="367" fill="#94a3b8" font-size="13.0">Python AST symbols + imports</text>
-    <text x="628" y="341" fill="#f1f5f9" font-size="17.0" font-weight="650">Walk the 3D module map</text>
-    <text x="628" y="367" fill="#94a3b8" font-size="13.0">Search, filter, open source</text>
-    <text x="904" y="341" fill="#f1f5f9" font-size="17.0" font-weight="650">Compare open PRs</text>
-    <text x="904" y="367" fill="#94a3b8" font-size="13.0">Signatures + return keys</text>
-    <text x="56" y="428" fill="#64748b" font-size="13">Next.js · TypeScript · React Three Fiber · FastAPI · SQLAlchemy · PostgreSQL · Playwright</text>
+    <text x="76" y="341" fill="#0e1720" font-size="17.0" font-weight="650">Install the GitHub App</text>
+    <text x="76" y="367" fill="#47566b" font-size="13.0">Selected repositories only</text>
+    <text x="352" y="341" fill="#0e1720" font-size="17.0" font-weight="650">Pin an exact commit</text>
+    <text x="352" y="367" fill="#47566b" font-size="13.0">Python AST symbols + imports</text>
+    <text x="628" y="341" fill="#0e1720" font-size="17.0" font-weight="650">Walk the 3D module map</text>
+    <text x="628" y="367" fill="#47566b" font-size="13.0">Search, filter, open source</text>
+    <text x="904" y="341" fill="#0e1720" font-size="17.0" font-weight="650">Compare open PRs</text>
+    <text x="904" y="367" fill="#47566b" font-size="13.0">Signatures + return keys</text>
+    <text x="56" y="428" fill="#74849b" font-size="13">Next.js · TypeScript · React Three Fiber · FastAPI · SQLAlchemy · PostgreSQL · Playwright</text>
   </g>
 </svg>
