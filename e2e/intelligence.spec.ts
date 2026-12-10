@@ -202,8 +202,9 @@ test("repository explorer uses pinned source and actual supplied graph, with con
   await page.getByLabel("Display name").fill("Explorer Updated");
   await page.getByRole("button", { name: "Save profile" }).click();
   await expect(page.getByRole("status")).toContainText("Profile saved");
-  await page.getByRole("button", { name: "Toggle light theme" }).click();
+  // The workspace always uses the light design; there is no theme toggle.
   await expect(page.locator(".app-shell.light")).toBeVisible();
+  await expect(page.getByRole("button", { name: /Toggle (light|dark) theme/ })).toHaveCount(0);
   await page.reload();
   await expect(page.locator(".app-shell.light")).toBeVisible();
   await page.goto("/app/usage");
